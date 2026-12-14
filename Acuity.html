@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acuity Printers | Printing, ICT Consultancy & Hardware Repairs in Blantyre</title>
+    <style>
+        /* CSS RESET & VARIABLES */
+        :root {
+            --primary: #0056b3;
+            --primary-dark: #003d82;
+            --accent: #25d366; /* WhatsApp Green */
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --border: #e0e0e0;
+            --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font);
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER & NAV */
+        header {
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #EE9B00;
+        }
+
+        .logo span {
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            background-color:#67674E;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #4D8B31;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), 
+                        url('https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            color: #fff;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 750px;
+            margin: 0 auto 30px auto;
+            color: #e0e0e0;
+        }
+
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* SERVICES SECTION */
+        .services {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 10px;
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .service-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* REQUEST & CONTACT FORM */
+        .contact-section {
+            padding: 80px 0;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            background-color:#67674E;
+            color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+        }
+
+        .info-item strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #b3d7ff;
+        }
+
+        .quote-form {
+            background-color: #fff;
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark);
+            color: #aaa;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 0;
+            }
+
+            .nav-links {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo">ACUITY <span>PRINTERS</span></a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#quote">Request Quote</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1>Commercial Printing, ICT & Computer Repairs</h1>
+            <p>Your local hub in Kamba, Blantyre for high-volume document printing, professional screen printing, certified HP printer repairs, and ICT consultancy.</p>
+            <div class="hero-cta">
+                <a href="#quote" class="btn">Get a Quick Quote</a>
+                <a href="https://wa.me/265982969800" target="_blank" class="btn btn-whatsapp">Chat on WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Business Services</h2>
+                <p>Complete document solutions and technical IT support under one roof</p>
+            </div>
+            <div class="services-grid">
+                
+                <!-- Printing & Scanning -->
+                <div class="service-card">
+                    <h3>Printing & Design</h3>
+                    <ul class="service-list">
+                        <li>Digital Printing & Bulk Photocopying</li>
+                        <li>High-Resolution Document Scanning</li>
+                        <li>Graphic Design & Branding</li>
+                        <li>Custom Screen Printing (T-Shirts/Promos)</li>
+                        <li>Toner Refill & Cartridges</li>
+                    </ul>
+                </div>
+
+                <!-- ICT & Repairs -->
+                <div class="service-card">
+                    <h3>ICT & Hardware Repairs</h3>
+                    <ul class="service-list">
+                        <li>HP Printer Repair & Maintenance</li>
+                        <li>Computer Hardware & Software Repairs</li>
+                        <li>System Upgrades (RAM/SSD) & OS Installation</li>
+                        <li>Office Network Setup & Infrastructure</li>
+                        <li>IT Consultancy & Procurement</li>
+                    </ul>
+                </div>
+
+                <!-- Computer Lessons -->
+                <div class="service-card">
+                    <h3>Computer Lessons</h3>
+                    <ul class="service-list">
+                        <li>Beginners' Computer Operations</li>
+                        <li>Microsoft Office Suite Training</li>
+                        <li>Internet & Email Productivity</li>
+                        <li>Basic Graphic Design Fundamentals</li>
+                        <li>Practical IT Troubleshooting</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="quote">
+        <div class="container">
+            <div class="contact-wrapper">
+                
+                <!-- CONTACT INFO BLOCK -->
+                <div class="contact-info" id="contact">
+                    <h3>Contact Information</h3>
+                    <p style="margin-bottom: 25px; color: #e0e0e0;">Visit our shop or reach out directly for immediate support.</p>
+                    
+                    <div class="info-item">
+                        <strong>Location</strong>
+                        <p>Kamba, Blantyre, Malawi</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Operating Hours</strong>
+                        <p>Monday – Sunday: 8:00 AM – 6:00 PM</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Phone / WhatsApp</strong>
+                        <p>+265 982 969 800</p>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <a href="https://wa.me/265982969800" target="_blank" class="btn btn-whatsapp" style="width: 100%; text-align: center;">Message on WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- REQUEST / UPLOAD FORM -->
+                <div class="quote-form">
+                    <h3 style="margin-bottom: 20px; color: var(--dark);">Request a Quote or Service</h3>
+                    <form action="#" method="POST">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required placeholder="Enter your name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone / WhatsApp Number</label>
+                            <input type="tel" id="phone" required placeholder="0982969800">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service">Service Required</label>
+                            <select id="service" required>
+                                <option value="">Select a service...</option>
+                                <option value="printing">Commercial Printing / Photocopy</option>
+                                <option value="screen-printing">Screen Printing</option>
+                                <option value="hp-repair">HP Printer Repair</option>
+                                <option value="computer-repair">Computer Hardware/Software Repair</option>
+                                <option value="ict-consultancy">ICT Consultancy</option>
+                                <option value="computer-lessons">Computer Lessons</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="details">Project Details or Issue Description</label>
+                            <textarea id="details" rows="4" placeholder="Describe your printing requirements or hardware fault..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%;">Submit Request</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Acuity Printers. All rights reserved. | Kamba, Blantyre, Malawi</p>
+        </div>
+    </footer>
+
+</body>
+</html>
